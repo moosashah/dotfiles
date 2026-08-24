@@ -1,0 +1,39 @@
+#!/bin/sh
+
+set -eu
+
+process_info=$(herdr pane process-info --current)
+pane_id=$(printf '%s\n' "$process_info" | jq -r '.result.process_info.pane_id')
+
+if printf '%s\n' "$process_info" | jq -e \
+    '.result.process_info.foreground_processes[]?.name | test("^(n?vim|view)$")' \
+    >/dev/null; then
+    exec herdr pane send-keys "$pane_id" ctrl+g
+fi
+
+cwd=$(printf '%s\n' "$process_info" | jq -r \
+    '.result.process_info.foreground_processes[0].cwd // empty')
+
+case "$cwd" in
+    /Users/moosa/osc/monorepo | /Users/moosa/osc/monorepo/*) ;;
+    *)
+        osascript -e 'display notification "Only available in ~/osc/monorepo" with title "HerdR"'
+        exit 0
+        ;;
+esac
+
+split=$(herdr pane split "$pane_id" \
+    --direction down \
+    --ratio 0.4 \
+    --cwd /Users/moosa/osc/monorepo \
+    --focus)
+new_pane_id=$(printf '%s\n' "$split" | jq -r \
+    '.result.pane.pane_id // .result.pane_id // .result.created_pane_id // empty')
+
+if [ -z "$new_pane_id" ]; then
+    echo "herdr-monorepo-checks: could not determine the new pane ID" >&2
+    exit 1
+fi
+
+herdr pane run "$new_pane_id" \
+    zsh -lc 'pnpm turbo typecheck lint --filter=ohana; exec zsh -l' >/dev/null

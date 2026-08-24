@@ -1,0 +1,19 @@
+#!/bin/sh
+
+set -eu
+
+selected=$(
+    find \
+        /Users/moosa \
+        /Users/moosa/osc/feature \
+        /Users/moosa/osc \
+        /Users/moosa/code \
+        -mindepth 1 -maxdepth 1 -type d 2>/dev/null |
+        sort -u |
+        fzf --reverse --prompt='Workspace: '
+) || exit 0
+
+[ -n "$selected" ] || exit 0
+
+label=$(basename "$selected" | tr . _)
+exec /Users/moosa/dotfiles/bin/herdr-workspace "$label" "$selected"

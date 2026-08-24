@@ -1,0 +1,68 @@
+onboarding = false
+[keys]
+previous_agent = "prefix+["
+next_agent = "prefix+]"
+
+# Project workspaces. Each command focuses the named workspace when it exists,
+# or creates it in the project directory when it does not.
+[[keys.command]]
+key = "prefix+shift+j"
+type = "shell"
+command = "/Users/moosa/dotfiles/bin/herdr-workspace monorepo /Users/moosa/osc/monorepo"
+
+[[keys.command]]
+key = "prefix+shift+k"
+type = "shell"
+command = "/Users/moosa/dotfiles/bin/herdr-workspace cf /Users/moosa/code/cf"
+
+[[keys.command]]
+key = "prefix+shift+l"
+type = "shell"
+command = "/Users/moosa/dotfiles/bin/herdr-workspace guestbook /Users/moosa/code/guestbook"
+
+# Pick any project and focus or create its workspace.
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+command = "/Users/moosa/dotfiles/bin/herdr-project-picker"
+width = "80%"
+height = "80%"
+
+# Keep Ctrl-G available to Neovim; elsewhere in the monorepo it opens the
+# Ohana typecheck/lint task in a 40%-height bottom pane.
+[[keys.command]]
+key = "ctrl+g"
+type = "shell"
+command = "/Users/moosa/dotfiles/bin/herdr-monorepo-checks"
+
+# Scratch notes and an exact tmux-style 30% bottom split.
+[[keys.command]]
+key = "prefix+ctrl+n"
+type = "pane"
+command = "nvim /Users/moosa/notes/scratch.md"
+
+[[keys.command]]
+key = "prefix+shift+e"
+type = "shell"
+command = "herdr pane split --current --direction down --ratio 0.3 --focus"
+
+# Configuration launchers.
+[[keys.command]]
+key = "prefix+m"
+type = "pane"
+command = "nvim /Users/moosa/.config/nvim/init.lua"
+
+[[keys.command]]
+key = "prefix+comma"
+type = "pane"
+command = "nvim /Users/moosa/dotfiles/ghostty/config.ghostty"
+
+[[keys.command]]
+key = "prefix+period"
+type = "pane"
+command = "nvim /Users/moosa/dotfiles/herdr/config.toml"
+
+[ui]
+agent_panel_sort = "spaces"
+# Create new tabs immediately instead of asking for a name.
+prompt_new_tab_name = false

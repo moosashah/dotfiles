@@ -1,0 +1,29 @@
+#!/bin/sh
+
+set -eu
+
+if [ "$#" -ne 2 ]; then
+    echo "usage: herdr-workspace LABEL DIRECTORY" >&2
+    exit 2
+fi
+
+label=$1
+directory=$2
+
+if [ ! -d "$directory" ]; then
+    echo "herdr-workspace: directory does not exist: $directory" >&2
+    exit 1
+fi
+
+workspace_id=$(
+    herdr workspace list |
+        jq -r --arg label "$label" \
+            '.result.workspaces[] | select(.label == $label) | .workspace_id' |
+        head -n 1
+)
+
+if [ -n "$workspace_id" ]; then
+    herdr workspace focus "$workspace_id" >/dev/null
+else
+    herdr workspace create --cwd "$directory" --label "$label" --focus >/dev/null
+fi

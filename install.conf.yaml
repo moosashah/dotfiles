@@ -12,7 +12,15 @@
     ~/.config/nvim: nvim
     ~/.config/lazygit: lazygit
     ~/.config/wezterm: wezterm
+    ~/.config/herdr/config.toml:
+      path: herdr/config.toml
+      create: true
+      force: true
     ~/.config/starship.toml: starship.toml
+    ~/Library/Application Support/com.mitchellh.ghostty/config.ghostty:
+      path: ghostty/config.ghostty
+      create: true
+      force: true
     ~/Library/Preferences/glow/glow.yml: glow.yml
     ~/Library/Application Support/lazygit/config.yml: lazygit/config.yml
     ~/Library/Application Support/lazydocker/config.yml: lazydocker/config.yml
@@ -25,4 +33,3 @@
     #     sudo ln -s ~/dotfiles/bin/tmux-sessionizer /usr/local/bin/tmux-sessionizer,
     #   ]
     # - [sudo ln -s ~/dotfiles/bin/gtc.sh /usr/local/bin/gtc]
-
