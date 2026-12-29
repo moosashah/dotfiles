@@ -16,6 +16,10 @@
       path: herdr/config.toml
       create: true
       force: true
+    ~/.config/karabiner/karabiner.json:
+      path: karabiner/karabiner.json
+      create: true
+      force: true
     ~/.config/starship.toml: starship.toml
     ~/Library/Application Support/com.mitchellh.ghostty/config.ghostty:
       path: ghostty/config.ghostty
